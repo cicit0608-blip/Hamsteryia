@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamsteria - Ruang Tugas & Materi</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Konfigurasi Tailwind untuk warna kustom Hamsteria -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        hamster: {
+                            bg: '#09090b',
+                            card: '#141417',
+                            cardHover: '#1c1c21',
+                            border: '#27272a',
+                            red: '#e50914',
+                            redHover: '#b91c1c',
+                            redGlow: 'rgba(229, 9, 20, 0.25)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS untuk animasi logo hamster & transisi halus -->
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #2a060a 0%, #09090b 45%, #050507 100%);
+            background-attachment: fixed;
+            color: #f4f4f5;
+            overflow-x: hidden;
+        }
+
+        /* Animasi Logo Hamster */
+        @keyframes hamsterFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-3px) rotate(1.5deg); }
+        }
+        @keyframes hamsterBlink {
+            0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+            48%, 98% { transform: scaleY(0.1); }
+        }
+        @keyframes earWiggleLeft {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(5deg); }
+        }
+        @keyframes earWiggleRight {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(10deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .hamster-logo {
+            animation: hamsterFloat 3s ease-in-out infinite;
+            transition: transform 0.3s ease;
+        }
+        .hamster-logo:hover {
+            transform: scale(1.1) rotate(-4deg);
+        }
+        .hamster-eye {
+            transform-origin: center;
+            animation: hamsterBlink 4.5s infinite;
+        }
+        .hamster-ear-left {
+            transform-origin: 18px 18px;
+            animation: earWiggleLeft 3.5s ease-in-out infinite;
+        }
+        .hamster-ear-right {
+            transform-origin: 42px 18px;
+            animation: earWiggleRight 3.5s ease-in-out infinite;
+        }
+
+        /* Scrollbar Kustom Hitam-Merah */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e50914;
+        }
+
+        /* Animasi Muncul Kartu & Modal */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-card {
+            animation: fadeSlideUp 0.35s ease-out forwards;
+        }
+
+        /* Efek Glow Merah Halus */
+        .red-glow {
+            box-shadow: 0 0 25px rgba(229, 9, 20, 0.25);
+        }
+        .red-glow-btn:hover {
+            box-shadow: 0 0 22px rgba(229, 9, 20, 0.5);
+        }
+        .glass-panel {
+            background: rgba(20, 20, 23, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Animasi Hamster Berlari (Loading) */
+        @keyframes hamsterRun {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            25% { transform: translateY(-4px) rotate(2deg); }
+            50% { transform: translateY(0) rotate(3deg); }
+            75% { transform: translateY(-3px) rotate(-2deg); }
+        }
+        .hamster-run {
+            animation: hamsterRun 0.45s ease-in-out infinite;
+        }
+        .dropzone-active {
+            border-color: #e50914 !important;
+            background: rgba(229, 9, 20, 0.12) !important;
+            transform: scale(1.01);
+        }
+
+        /* Animasi Latar Belakang Rasi Bintang Gemini */
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.35; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.4); }
+        }
+        .gemini-star {
+            animation: twinkleStar 3.5s ease-in-out infinite;
+            transform-origin: center;
+        }
+        .gemini-star-delay {
+            animation: twinkleStar 4.2s ease-in-out infinite 1.2s;
+            transform-origin: center;
+        }
+        .gemini-line {
+            stroke-dasharray: 4 4;
+            animation: dashMove 18s linear infinite;
+        }
+        @keyframes dashMove {
+            to { stroke-dashoffset: -100; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-hamster-red selection:text-white relative">
+
+    <!-- ==================== LATAR BELAKANG RASI BINTANG GEMINI ==================== -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden opacity-35" aria-hidden="true">
+        <svg class="w-full h-full object-cover" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Garis Penghubung Rasi Bintang Gemini (Castor & Pollux) -->
+            <g class="gemini-line" stroke="#e50914" stroke-width="1.2" stroke-opacity="0.45">
+                <!-- Castor (kiri) -->
+                <path d="M260 180 L310 290 L350 420 L310 560 L250 650" />
+                <path d="M310 290 L220 350 L170 430" />
+                <!-- Pollux (kanan) -->
+                <path d="M460 190 L490 310 L510 440 L480 570 L440 660" />
+                <path d="M490 310 L570 370 L620 450" />
+                <!-- Jembatan antar kembar -->
+                <path d="M260 180 L460 190" />
+                <path d="M350 420 L510 440" />
+                <!-- Rasi bintang kecil kedua di sisi kanan -->
+                <path d="M880 140 L920 220 L950 320 L910 420" />
+                <path d="M1010 150 L1030 240 L1040 340 L1010 440" />
+                <path d="M880 140 L1010 150" />
+                <path d="M950 320 L1040 340" />
+            </g>
+            <!-- Bintang-Bintang Gemini -->
+            <g fill="#ffffff">
+                <circle class="gemini-star" cx="260" cy="180" r="4.5" fill="#fecaca"/>
+                <circle class="gemini-star-delay" cx="460" cy="190" r="5" fill="#e50914"/>
+                <circle class="gemini-star" cx="310" cy="290" r="3"/>
+                <circle class="gemini-star-delay" cx="490" cy="310" r="3.2"/>
+                <circle class="gemini-star" cx="350" cy="420" r="2.8"/>
+                <circle class="gemini-star-delay" cx="510" cy="440" r="2.8"/>
+                <circle class="gemini-star" cx="310" cy="560" r="3"/>
+                <circle class="gemini-star-delay" cx="480" cy="570" r="3"/>
+                <circle class="gemini-star" cx="250" cy="650" r="3.5"/>
+                <circle class="gemini-star-delay" cx="440" cy="660" r="3.5"/>
+                <circle class="gemini-star" cx="220" cy="350" r="2.2"/>
+                <circle class="gemini-star-delay" cx="170" cy="430" r="2.5"/>
+                <circle class="gemini-star" cx="570" cy="370" r="2.2"/>
+                <circle class="gemini-star-delay" cx="620" cy="450" r="2.5"/>
+                <!-- Bintang sisi kanan -->
+                <circle class="gemini-star-delay" cx="880" cy="140" r="3.8" fill="#fecaca"/>
+                <circle class="gemini-star" cx="1010" cy="150" r="4.2" fill="#e50914"/>
+                <circle class="gemini-star" cx="920" cy="220" r="2.5"/>
+                <circle class="gemini-star-delay" cx="1030" cy="240" r="2.5"/>
+                <circle class="gemini-star" cx="950" cy="320" r="2.5"/>
+                <circle class="gemini-star-delay" cx="1040" cy="340" r="2.5"/>
+                <circle class="gemini-star" cx="910" cy="420" r="2.8"/>
+                <circle class="gemini-star-delay" cx="1010" cy="440" r="2.8"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- ==================== HEADER / NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 bg-hamster-bg/85 backdrop-blur-md border-b border-hamster-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            
+            <!-- Brand Logo Hamster Beranimasi -->
+            <a href="#" onclick="resetFilter()" class="flex items-center gap-3 group shrink-0">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-hamster-red to-red-900 p-1.5 shadow-lg red-glow flex items-center justify-center relative overflow-hidden">
+                    <!-- Mini rasi bintang Gemini di belakang logo hamster -->
+                    <svg class="absolute inset-0 w-full h-full opacity-40" viewBox="0 0 48 48" fill="none">
+                        <path d="M8 10L16 14M40 10L32 14M10 38L16 34M38 38L32 34" stroke="#ffffff" stroke-width="0.8"/>
+                        <circle class="gemini-star" cx="8" cy="10" r="1.2" fill="#ffffff"/>
+                        <circle class="gemini-star-delay" cx="40" cy="10" r="1.2" fill="#ffffff"/>
+                        <circle class="gemini-star" cx="10" cy="38" r="1" fill="#ffffff"/>
+                        <circle class="gemini-star-delay" cx="38" cy="38" r="1" fill="#ffffff"/>
+                    </svg>
+                    <svg class="hamster-logo w-full h-full relative z-10" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Telinga Kiri -->
+                        <g class="hamster-ear-left">
+                            <circle cx="17" cy="18" r="9" fill="#f4f4f5"/>
+                            <circle cx="17" cy="18" r="5" fill="#e50914"/>
+                        </g>
+                        <!-- Telinga Kanan -->
+                        <g class="hamster-ear-right">
+                            <circle cx="43" cy="18" r="9" fill="#f4f4f5"/>
+                            <circle cx="43" cy="18" r="5" fill="#e50914"/>
+                        </g>
+                        <!-- Kepala/Badan Hamster -->
+                        <ellipse cx="30" cy="34" rx="22" ry="19" fill="#ffffff"/>
+                        <!-- Pipi Merah Merona -->
+                        <circle cx="16" cy="38" r="4.5" fill="#e50914" fill-opacity="0.35"/>
+                        <circle cx="44" cy="38" r="4.5" fill="#e50914" fill-opacity="0.35"/>
+                        <!-- Mata Berkedip -->
+                        <g class="hamster-eye">
+                            <circle cx="22" cy="30" r="3.2" fill="#09090b"/>
+                            <circle cx="23" cy="29" r="1" fill="#ffffff"/>
+                        </g>
+                        <g class="hamster-eye">
+                            <circle cx="38" cy="30" r="3.2" fill="#09090b"/>
+                            <circle cx="39" cy="29" r="1" fill="#ffffff"/>
+                        </g>
+                        <!-- Hidung & Mulut -->
+                        <ellipse cx="30" cy="35" rx="2.5" ry="1.8" fill="#e50914"/>
+                        <path d="M26 39C26 39 28 41.5 30 39C32 41.5 34 39 34 39" stroke="#09090b" stroke-width="2" stroke-linecap="round"/>
+                        <!-- Kumis Kecil -->
+                        <path d="M10 35H16M11 39H16" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M44 35H50M44 39H49" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="hidden sm:block">
+                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1">
+                        Hamsteria<span class="w-2 h-2 rounded-full bg-hamster-red inline-block animate-pulse"></span>
+                    </h1>
+                    <p class="text-[11px] text-zinc-400 font-medium -mt-0.5">Arsip Tugas & Materi</p>
+                </div>
+            </a>
+
+            <!-- Bilah Pencarian Real-time -->
+            <div class="flex-1 max-w-xl relative hidden md:block">
+                <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Cari judul atau deskripsi tugas/materi..." 
+                    class="w-full bg-hamster-card border border-hamster-border focus:border-hamster-red focus:ring-1 focus:ring-hamster-red rounded-xl py-2.5 pl-10 pr-10 text-sm text-white placeholder-zinc-500 outline-none transition-all"
+                >
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Menu Navigasi Sederhana (Dashboard, Tambah, Kalender, Pencarian) -->
+            <nav class="flex items-center gap-1 sm:gap-2">
+                <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-zinc-800 flex items-center gap-1.5 transition-all">
+                    <i data-lucide="layout-grid" class="w-4 h-4 text-hamster-red"></i>
+                    <span class="hidden lg:inline">Dashboard</span>
+                </button>
+                <button onclick="switchView('calendar')" id="nav-calendar" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800/70 flex items-center gap-1.5 transition-all">
+                    <i data-lucide="calendar" class="w-4 h-4"></i>
+                    <span class="hidden lg:inline">Kalender</span>
+                </button>
+                <button onclick="focusSearch()" id="nav-search" class="nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800/70 flex items-center gap-1.5 transition-all md:hidden">
+                    <i data-lucide="search" class="w-4 h-4"></i>
+                </button>
+                <button 
+                    onclick="openUploadModal()" 
+                    class="shrink-0 bg-hamster-red hover:bg-hamster-redHover text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all red-glow-btn active:scale-95"
+                >
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>+ Tambah</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==================== KONTEN UTAMA ==================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 relative z-10">
+        
+        <!-- Bar Pencarian Mobile -->
+        <div class="mb-5 relative md:hidden">
+            <i data-lucide="search" class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input 
+                type="text" 
+                id="searchInputMobile" 
+                placeholder="Cari judul atau deskripsi..." 
+                class="w-full bg-hamster-card border border-hamster-border focus:border-hamster-red rounded-xl py-2.5 pl-10 pr-10 text-sm text-white placeholder-zinc-500 outline-none"
+            >
+        </div>
+
+        <!-- VIEW 1: DASHBOARD (Fokus pada Unggahan Tugas & Materi) -->
+        <div id="view-dashboard" class="space-y-6">
+            <!-- Kalimat Sambutan Singkat -->
+            <div class="glass-panel border border-hamster-border/70 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-white tracking-tight">Selamat datang di <span class="text-hamster-red">Hamsteria</span></h2>
+                    <p class="text-xs sm:text-sm text-zinc-400 mt-1">Ruang digital bertema galaksi untuk menyimpan, mengelola, dan berbagi tugas kuliah serta materi perkuliahan Anda.</p>
+                </div>
+                <button onclick="openUploadModal()" class="shrink-0 bg-hamster-red hover:bg-hamster-redHover text-white font-semibold text-xs px-4 py-2.5 rounded-xl flex items-center justify-center gap-1.5 transition-all red-glow-btn">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    + Tambah
+                </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="folder-open" class="w-5 h-5 text-hamster-red"></i>
+                    <span id="listHeading">Semua Tugas & Materi</span>
+                </h2>
+                
+                <div id="activeFilterBadge" class="hidden flex items-center gap-2 bg-red-950/50 border border-hamster-red/50 text-red-200 text-xs font-medium px-3 py-1.5 rounded-full">
+                    <span id="activeFilterText"></span>
+                    <button onclick="resetFilter()" class="hover:text-white">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Container Kartu -->
+            <div id="itemsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Kartu akan di-render oleh JavaScript -->
+            </div>
+
+            <!-- State Kosong dengan Ilustrasi Hamster -->
+            <div id="emptyState" class="hidden flex-col items-center justify-center text-center glass-panel border border-dashed border-hamster-border rounded-2xl py-16 px-4">
+                <div class="w-24 h-24 mb-4">
+                    <svg class="hamster-logo w-full h-full" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g class="hamster-ear-left">
+                            <circle cx="17" cy="18" r="9" fill="#f4f4f5"/>
+                            <circle cx="17" cy="18" r="5" fill="#e50914"/>
+                        </g>
+                        <g class="hamster-ear-right">
+                            <circle cx="43" cy="18" r="9" fill="#f4f4f5"/>
+                            <circle cx="43" cy="18" r="5" fill="#e50914"/>
+                        </g>
+                        <ellipse cx="30" cy="34" rx="22" ry="19" fill="#ffffff"/>
+                        <circle cx="16" cy="38" r="4.5" fill="#e50914" fill-opacity="0.35"/>
+                        <circle cx="44" cy="38" r="4.5" fill="#e50914" fill-opacity="0.35"/>
+                        <g class="hamster-eye">
+                            <circle cx="22" cy="30" r="3.2" fill="#09090b"/>
+                            <circle cx="23" cy="29" r="1" fill="#ffffff"/>
+                        </g>
+                        <g class="hamster-eye">
+                            <circle cx="38" cy="30" r="3.2" fill="#09090b"/>
+                            <circle cx="39" cy="29" r="1" fill="#ffffff"/>
+                        </g>
+                        <ellipse cx="30" cy="35" rx="2.5" ry="1.8" fill="#e50914"/>
+                        <path d="M26 39C26 39 28 41.5 30 39C32 41.5 34 39 34 39" stroke="#09090b" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h4 id="emptyStateTitle" class="text-white font-bold text-base max-w-md">Belum ada tugas atau materi yang diunggah</h4>
+                <p id="emptyStateDesc" class="text-sm text-zinc-400 mt-1.5 max-w-sm">Klik tombol + Tambah di atas untuk mulai mengunggah tugas kuliah atau materi perkuliahan Anda.</p>
+                <button id="emptyStateBtn" onclick="openUploadModal()" class="mt-5 bg-hamster-red hover:bg-hamster-redHover text-white font-semibold text-xs px-5 py-2.5 rounded-xl transition-all red-glow-btn">
+                    + Tambah
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 2: KALENDER INTERAKTIF PENUH -->
+        <div id="view-calendar" class="hidden max-w-3xl mx-auto">
+            <div class="bg-hamster-card border border-hamster-border rounded-2xl p-5 sm:p-7 shadow-xl">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i data-lucide="calendar" class="w-5 h-5 text-hamster-red"></i>
+                        Kalender Deadline & Agenda
+                    </h3>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors" title="Bulan sebelumnya">
+                            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="goToToday()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold text-white transition-colors">Hari ini</button>
+                        <button onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-zinc-800 text-zinc-400 hover:text-white transition-colors" title="Bulan berikutnya">
+                            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="calendarMonthYear" class="text-center font-extrabold text-white text-xl mb-5 capitalize"></div>
+
+                <div class="grid grid-cols-7 gap-2 text-center text-xs font-semibold text-zinc-500 mb-3">
+                    <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+                </div>
+
+                <div id="calendarGrid" class="grid grid-cols-7 gap-2 text-center"></div>
+
+                <div class="mt-6 pt-4 border-t border-hamster-border flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-hamster-red inline-block"></span>
+                        <span>Terdapat deadline tugas atau agenda</span>
+                    </div>
+                    <span>Klik tanggal untuk melihat detail atau menambah agenda</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-hamster-border bg-hamster-bg py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs text-zinc-500">
+            <p>&copy; 2026 <span class="text-hamster-red font-semibold">Hamsteria</span>. Dibuat untuk memudahkan penyimpanan & berbagi tugas kuliah dalam format apa pun.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL TAMBAH TUGAS / MATERI ==================== -->
+    <div id="uploadModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-hamster-card border border-hamster-border rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl animate-card">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 border-b border-hamster-border flex items-center justify-between">
+                <h3 id="uploadModalTitle" class="text-lg font-bold text-white flex items-center gap-2">
+                    <i data-lucide="upload-cloud" class="w-5 h-5 text-hamster-red"></i>
+                    Tambah Tugas atau Materi
+                </h3>
+                <button onclick="closeUploadModal()" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Form Input -->
+            <form id="uploadForm" onsubmit="handleUploadSubmit(event)" class="p-6 space-y-4">
+                <div>
+                    <label for="itemTitle" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                        Judul Tugas / Materi <span class="text-hamster-red">*</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="itemTitle" 
+                        required 
+                        placeholder="Contoh: Makalah Jaringan Komputer Pertemuan 5"
+                        class="w-full bg-hamster-bg border border-hamster-border focus:border-hamster-red rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition-colors"
+                    >
+                </div>
+
+                <div>
+                    <label for="itemDesc" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                        Deskripsi Tugas / Materi <span class="text-hamster-red">*</span>
+                    </label>
+                    <textarea 
+                        id="itemDesc" 
+                        required 
+                        rows="3" 
+                        placeholder="Tuliskan penjelasan detail, instruksi, atau ringkasan materi di sini..."
+                        class="w-full bg-hamster-bg border border-hamster-border focus:border-hamster-red rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition-colors resize-none"
+                    ></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="itemDate" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                            Tanggal Unggah <span class="text-hamster-red">*</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="itemDate" 
+                            required 
+                            class="w-full bg-hamster-bg border border-hamster-border focus:border-hamster-red rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors [color-scheme:dark]"
+                        >
+                    </div>
+                    <div>
+                        <label for="itemDeadline" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                            Deadline <span class="text-zinc-500 font-normal normal-case">(Opsional)</span>
+                        </label>
+                        <input 
+                            type="date" 
+                            id="itemDeadline" 
+                            class="w-full bg-hamster-bg border border-hamster-border focus:border-hamster-red rounded-xl px-4 py-2.5 text-sm text-white outline-none transition-colors [color-scheme:dark]"
+                        >
+                    </div>
+                </div>
+
+                <div>
+                    <label for="itemFile" class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider mb-1.5">
+                        Unggah File (Format Apa Pun) <span class="text-zinc-500 font-normal normal-case">(Opsional)</span>
+                    </label>
+                    <label id="dropZone" for="itemFile" class="flex flex-col items-center justify-center w-full h-28 border-2 border-dashed border-hamster-border hover:border-hamster-red rounded-xl cursor-pointer bg-hamster-bg/50 hover:bg-red-950/10 transition-all">
+                        <div class="flex flex-col items-center justify-center pt-3 pb-3 px-4 text-center pointer-events-none">
+                            <i data-lucide="upload-cloud" class="w-6 h-6 text-hamster-red mb-1.5"></i>
+                            <p id="fileLabelText" class="text-xs text-zinc-300 font-medium">Seret & lepas file di sini atau klik untuk memilih (PDF, Word, PPT, Excel, Gambar, Video, Audio, ZIP, TXT, dll.)</p>
+                            <p id="fileSizeText" class="text-[11px] text-zinc-500 mt-0.5">Disimpan aman dengan IndexedDB di browser Anda</p>
+                        </div>
+                        <input id="itemFile" type="file" accept="*" class="hidden" onchange="updateFileLabel(this)">
+                    </label>
+                </div>
+
+                <!-- Animasi Loading Hamster Berlari Saat Memproses File -->
+                <div id="uploadLoading" class="hidden items-center justify-center gap-3 text-xs text-hamster-red font-semibold py-2 bg-red-950/20 border border-hamster-red/30 rounded-xl">
+                    <svg class="w-7 h-7 hamster-run" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="17" cy="18" r="8" fill="#f4f4f5"/><circle cx="17" cy="18" r="4" fill="#e50914"/>
+                        <circle cx="43" cy="18" r="8" fill="#f4f4f5"/><circle cx="43" cy="18" r="4" fill="#e50914"/>
+                        <ellipse cx="30" cy="34" rx="20" ry="17" fill="#ffffff"/>
+                        <circle cx="22" cy="30" r="3" fill="#09090b"/><circle cx="38" cy="30" r="3" fill="#09090b"/>
+                        <ellipse cx="30" cy="35" rx="2.5" ry="1.8" fill="#e50914"/>
+                    </svg>
+                    <span>Hamster sedang berlari menyimpan filemu...</span>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeUploadModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors">
+                        Batal
+                    </button>
+                    <button type="submit" class="bg-hamster-red hover:bg-hamster-redHover text-white font-semibold text-sm px-6 py-2.5 rounded-xl flex items-center gap-2 transition-all red-glow-btn">
+                        <i data-lucide="check" class="w-4 h-4"></i>
+                        Simpan & Bagikan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL LIHAT DETAIL & PRATINJAU ==================== -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="bg-hamster-card border border-hamster-border rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl animate-card">
+            <!-- Header Detail -->
+            <div class="px-6 py-4 border-b border-hamster-border flex items-start justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-xs text-hamster-red font-semibold mb-1">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                        <span id="detailDate"></span>
+                        <span id="detailDeadlineBadge" class="hidden ml-2 bg-red-950/80 border border-hamster-red/50 text-red-200 px-2 py-0.5 rounded-full text-[11px]"></span>
+                    </div>
+                    <h3 id="detailTitle" class="text-xl font-bold text-white leading-snug"></h3>
+                </div>
+                <button onclick="closeDetailModal()" class="text-zinc-400 hover:text-white p-1.5 rounded-lg hover:bg-zinc-800 transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Konten Detail (Scrollable) -->
+            <div class="p-6 overflow-y-auto space-y-6 flex-1">
+                <div>
+                    <h4 class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Deskripsi</h4>
+                    <div id="detailDesc" class="text-sm text-zinc-200 leading-relaxed whitespace-pre-wrap bg-hamster-bg border border-hamster-border rounded-xl p-4"></div>
+                </div>
+
+                <!-- Area Pratinjau File -->
+                <div id="detailFileSection" class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Lampiran File</h4>
+                        <span id="detailFileMeta" class="text-xs text-zinc-500"></span>
+                    </div>
+
+                    <div id="detailPreviewContainer" class="bg-hamster-bg border border-hamster-border rounded-xl overflow-hidden flex items-center justify-center min-h-[120px]">
+                        <!-- Preview otomatis (Gambar, PDF, Video, Teks, atau Download Card) -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Modal Detail -->
+            <div class="px-6 py-4 border-t border-hamster-border bg-hamster-bg/50 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4">
+                    <button id="editItemBtn" class="text-xs font-semibold text-zinc-300 hover:text-white flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="pencil" class="w-4 h-4 text-hamster-red"></i>
+                        Edit
+                    </button>
+                    <button id="deleteItemBtn" class="text-xs font-semibold text-zinc-500 hover:text-red-500 flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="closeDetailModal()" class="px-3.5 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Kembali
+                    </button>
+                    <a id="detailOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden bg-zinc-800 hover:bg-zinc-700 text-white font-semibold text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition-all border border-hamster-border">
+                        <i data-lucide="external-link" class="w-4 h-4 text-hamster-red"></i>
+                        Buka File
+                    </a>
+                    <a id="detailDownloadBtn" href="#" download class="hidden bg-hamster-red hover:bg-hamster-redHover text-white font-semibold text-sm px-5 py-2 rounded-xl flex items-center gap-2 transition-all red-glow-btn">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        Unduh File
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL KONFIRMASI HAPUS ==================== -->
+    <div id="confirmDeleteModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="bg-hamster-card border border-hamster-border rounded-2xl w-full max-w-sm p-6 text-center shadow-2xl animate-card">
+            <div class="w-12 h-12 rounded-full bg-red-950/60 border border-hamster-red/50 flex items-center justify-center mx-auto mb-4 text-hamster-red">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <h4 class="text-base font-bold text-white">Hapus Tugas/Materi?</h4>
+            <p class="text-xs text-zinc-400 mt-1.5">Tindakan ini tidak dapat dibatalkan. File dan deskripsi yang terkait akan dihapus permanen.</p>
+            <div class="flex items-center justify-center gap-3 mt-6">
+                <button onclick="closeConfirmDelete()" class="px-4 py-2 rounded-xl text-xs font-semibold text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors">Batal</button>
+                <button id="confirmDeleteActionBtn" class="px-5 py-2 rounded-xl text-xs font-semibold bg-hamster-red hover:bg-hamster-redHover text-white transition-all">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL DETAIL AGENDA & TANGGAL ==================== -->
+    <div id="agendaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-hamster-card border border-hamster-border rounded-2xl w-full max-w-md overflow-hidden shadow-2xl animate-card">
+            <div class="px-5 py-4 border-b border-hamster-border flex items-center justify-between">
+                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                    <i data-lucide="calendar-days" class="w-4 h-4 text-hamster-red"></i>
+                    <span id="agendaModalDateTitle">Agenda Tanggal</span>
+                </h3>
+                <button onclick="closeAgendaModal()" class="text-zinc-400 hover:text-white p-1 rounded-lg hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-2">Tugas / Deadline / Agenda</h4>
+                    <div id="agendaListContainer" class="space-y-2 text-sm"></div>
+                </div>
+                <form onsubmit="handleAddAgenda(event)" class="pt-3 border-t border-hamster-border space-y-3">
+                    <label class="block text-xs font-semibold text-zinc-300 uppercase tracking-wider">Tambah Agenda Baru</label>
+                    <input type="text" id="agendaTitleInput" required placeholder="Contoh: Rapat Kelompok / Presentasi" class="w-full bg-hamster-bg border border-hamster-border focus:border-hamster-red rounded-xl px-3.5 py-2 text-sm text-white placeholder-zinc-600 outline-none">
+                    <button type="submit" class="w-full bg-hamster-red hover:bg-hamster-redHover text-white font-semibold text-xs py-2.5 rounded-xl transition-all">
+                        Simpan Agenda
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFIKASI TOAST ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 bg-hamster-card border border-hamster-red text-white px-4 py-3 rounded-xl shadow-2xl text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-hamster-red shrink-0"></i>
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
+    <script>
+        // Kunci Penyimpanan LocalStorage & IndexedDB
+        const STORAGE_KEY = 'hamsteria_items_v1';
+        const AGENDA_KEY = 'hamsteria_agendas_v1';
+        const DB_NAME = 'HamsteriaFileDB';
+        const STORE_NAME = 'files';
+
+        // State Aplikasi
+        let items = [];
+        let agendas = []; // { id, date, title }
+        let currentSearchQuery = '';
+        let selectedDateFilter = null; // Format: 'YYYY-MM-DD'
+        let activeAgendaDate = null;
+        let editingItemId = null;
+        let calendarDate = new Date(); // Bulan yang sedang ditampilkan di kalender
+        let fileDB = null;
+
+        // Data Awal Kosong (sesuai permintaan: dashboard awal masih status kosong)
+        const todayStr = new Date().toISOString().split('T')[0];
+
+        const defaultItems = [];
+
+        // Navigasi Antar Halaman (Dashboard / Kalender)
+        function switchView(view) {
+            document.getElementById('view-dashboard').classList.toggle('hidden', view !== 'dashboard');
+            document.getElementById('view-calendar').classList.toggle('hidden', view !== 'calendar');
+
+            document.getElementById('nav-dashboard').className = view === 'dashboard'
+                ? 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-zinc-800 flex items-center gap-1.5 transition-all'
+                : 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800/70 flex items-center gap-1.5 transition-all';
+            document.getElementById('nav-calendar').className = view === 'calendar'
+                ? 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-zinc-800 flex items-center gap-1.5 transition-all'
+                : 'nav-btn px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-zinc-400 hover:text-white hover:bg-zinc-800/70 flex items-center gap-1.5 transition-all';
+
+            if (view === 'calendar') renderCalendar();
+        }
+
+        function focusSearch() {
+            switchView('dashboard');
+            const input = window.innerWidth >= 768 ? document.getElementById('searchInput') : document.getElementById('searchInputMobile');
+            input.focus();
+        }
+
+        // Inisialisasi IndexedDB untuk File Berukuran Besar
+        function initIndexedDB() {
+            return new Promise((resolve) => {
+                if (!window.indexedDB) {
+                    resolve(null);
+                    return;
+                }
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_NAME)) {
+                        db.createObjectStore(STORE_NAME);
+                    }
+                };
+                request.onsuccess = (e) => {
+                    fileDB = e.target.result;
+                    resolve(fileDB);
+                };
+                request.onerror = () => resolve(null);
+            });
+        }
+
+        function saveFileToDB(id, dataUrl) {
+            return new Promise((resolve) => {
+                if (!fileDB) return resolve(false);
+                const tx = fileDB.transaction(STORE_NAME, 'readwrite');
+                tx.objectStore(STORE_NAME).put(dataUrl, id);
+                tx.oncomplete = () => resolve(true);
+                tx.onerror = () => resolve(false);
+            });
+        }
+
+        function getFileFromDB(id) {
+            return new Promise((resolve) => {
+                if (!fileDB) return resolve(null);
+                const tx = fileDB.transaction(STORE_NAME, 'readonly');
+                const req = tx.objectStore(STORE_NAME).get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => resolve(null);
+            });
+        }
+
+        function deleteFileFromDB(id) {
+            if (!fileDB) return;
+            const tx = fileDB.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).delete(id);
+        }
+
+        // Inisialisasi Aplikasi
+        async function initApp() {
+            await initIndexedDB();
+
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                try {
+                    items = JSON.parse(saved);
+                } catch (e) {
+                    items = [...defaultItems];
+                }
+            } else {
+                items = [...defaultItems];
+                saveToStorage();
+            }
+
+            const savedAgendas = localStorage.getItem(AGENDA_KEY);
+            if (savedAgendas) {
+                try { agendas = JSON.parse(savedAgendas); } catch (e) { agendas = []; }
+            }
+
+            // Set default tanggal di form upload ke hari ini
+            document.getElementById('itemDate').value = todayStr;
+
+            // Listener Pencarian Real-time (Desktop & Mobile)
+            const handleSearch = (e) => {
+                currentSearchQuery = e.target.value.trim().toLowerCase();
+                document.getElementById('searchInput').value = e.target.value;
+                document.getElementById('searchInputMobile').value = e.target.value;
+                document.getElementById('clearSearchBtn').classList.toggle('hidden', !currentSearchQuery);
+                switchView('dashboard');
+                renderItems();
+            };
+            document.getElementById('searchInput').addEventListener('input', handleSearch);
+            document.getElementById('searchInputMobile').addEventListener('input', handleSearch);
+
+            // Drag and Drop File Upload
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('itemFile');
+            if (dropZone && fileInput) {
+                ['dragenter', 'dragover'].forEach(evt => {
+                    dropZone.addEventListener(evt, (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.add('dropzone-active');
+                    });
+                });
+                ['dragleave', 'drop'].forEach(evt => {
+                    dropZone.addEventListener(evt, (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        dropZone.classList.remove('dropzone-active');
+                    });
+                });
+                dropZone.addEventListener('drop', (e) => {
+                    const droppedFiles = e.dataTransfer.files;
+                    if (droppedFiles && droppedFiles.length > 0) {
+                        fileInput.files = droppedFiles;
+                        updateFileLabel(fileInput);
+                    }
+                });
+            }
+
+            renderCalendar();
+            renderItems();
+            lucide.createIcons();
+        }
+
+        function saveToStorage() {
+            try {
+                // Simpan metadata saja jika file disimpan di IndexedDB
+                const metaOnly = items.map(item => ({
+                    ...item,
+                    fileData: item.inIndexedDB ? null : item.fileData
+                }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(metaOnly));
+            } catch (err) {
+                showToast('Penyimpanan metadata penuh!', true);
+            }
+        }
+
+        function saveAgendas() {
+            localStorage.setItem(AGENDA_KEY, JSON.stringify(agendas));
+        }
+
+        // Format Tanggal ke Bahasa Indonesia yang Rapi
+        function formatDateIndo(dateStr) {
+            if (!dateStr) return '';
+            const [year, month, day] = dateStr.split('-');
+            const dateObj = new Date(year, month - 1, day);
+            return dateObj.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+        }
+
+        // Format Ukuran File
+        function formatFileSize(bytes) {
+            if (!bytes) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        // Tentukan Ikon Berdasarkan Tipe File
+        function getFileIcon(fileType, fileName) {
+            if (!fileName) return 'file-text';
+            if (fileType?.startsWith('image/')) return 'image';
+            if (fileType?.startsWith('video/')) return 'video';
+            if (fileType?.startsWith('audio/')) return 'music';
+            if (fileType === 'application/pdf' || fileName.endsWith('.pdf')) return 'file-type-2';
+            if (fileName.match(/\.(zip|rar|7z|tar|gz)$/i)) return 'file-archive';
+            if (fileName.match(/\.(doc|docx|txt|md)$/i)) return 'file-text';
+            if (fileName.match(/\.(ppt|pptx)$/i)) return 'presentation';
+            if (fileName.match(/\.(xls|xlsx|csv)$/i)) return 'table';
+            return 'file';
+        }
+
+        // Ambil Format/Ekstensi File
+        function getFileExt(fileName) {
+            if (!fileName || !fileName.includes('.')) return 'CATATAN';
+            return fileName.split('.').pop().toUpperCase();
+        }
+
+        // Unduh File Langsung dari Kartu Dashboard
+        async function downloadItemFile(id) {
+            const item = items.find(i => i.id === id);
+            if (!item || !item.fileName) return;
+            let dataUrl = item.fileData;
+            if (!dataUrl && item.inIndexedDB) {
+                dataUrl = await getFileFromDB(item.id);
+                item.fileData = dataUrl;
+            }
+            if (!dataUrl) {
+                showToast('File tidak tersedia untuk diunduh.', true);
+                return;
+            }
+            const a = document.createElement('a');
+            a.href = dataUrl;
+            a.download = item.fileName;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast(`Mengunduh ${item.fileName}...`);
+        }
+
+        // Render Daftar Kartu Tugas & Materi
+        function renderItems() {
+            const grid = document.getElementById('itemsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const badge = document.getElementById('activeFilterBadge');
+            const badgeText = document.getElementById('activeFilterText');
+            const heading = document.getElementById('listHeading');
+
+            // Filter berdasarkan pencarian (judul, deskripsi, nama file, format file) & tanggal kalender
+            const filtered = items.filter(item => {
+                const ext = item.fileName ? getFileExt(item.fileName).toLowerCase() : '';
+                const matchSearch = !currentSearchQuery ||
+                    item.title.toLowerCase().includes(currentSearchQuery) ||
+                    item.description.toLowerCase().includes(currentSearchQuery) ||
+                    (item.fileName && item.fileName.toLowerCase().includes(currentSearchQuery)) ||
+                    (ext && ext.includes(currentSearchQuery)) ||
+                    (item.fileType && item.fileType.toLowerCase().includes(currentSearchQuery));
+
+                const matchDate = !selectedDateFilter || item.date === selectedDateFilter || item.deadline === selectedDateFilter;
+                return matchSearch && matchDate;
+            });
+
+            // Tampilkan badge filter aktif
+            if (selectedDateFilter || currentSearchQuery) {
+                badge.classList.remove('hidden');
+                const parts = [];
+                if (currentSearchQuery) parts.push(`Pencarian: "${currentSearchQuery}"`);
+                if (selectedDateFilter) parts.push(`Tanggal: ${formatDateIndo(selectedDateFilter)}`);
+                badgeText.textContent = parts.join(' • ');
+                heading.textContent = 'Hasil Filter';
+            } else {
+                badge.classList.add('hidden');
+                heading.textContent = 'Semua Tugas & Materi';
+            }
+
+            grid.innerHTML = '';
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                const titleEl = document.getElementById('emptyStateTitle');
+                const descEl = document.getElementById('emptyStateDesc');
+                const btnEl = document.getElementById('emptyStateBtn');
+                if (currentSearchQuery || selectedDateFilter) {
+                    titleEl.textContent = 'File yang kamu cari tidak ditemukan.';
+                    descEl.textContent = 'Coba gunakan kata kunci lain seperti judul, deskripsi, nama file, atau format file (mis. pdf, docx).';
+                    btnEl.classList.add('hidden');
+                } else {
+                    titleEl.textContent = 'Belum ada tugas atau materi yang diunggah';
+                    descEl.textContent = 'Klik tombol + Tambah di atas untuk mulai mengunggah tugas kuliah atau materi perkuliahan Anda.';
+                    btnEl.classList.remove('hidden');
+                }
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            filtered.forEach((item, index) => {
+                const card = document.createElement('article');
+                card.className = 'glass-panel border border-hamster-border hover:border-hamster-red/80 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all hover:bg-hamster-cardHover hover:-translate-y-0.5 animate-card shadow-lg';
+                card.style.animationDelay = `${index * 0.04}s`;
+
+                const iconName = getFileIcon(item.fileType, item.fileName);
+                const extLabel = getFileExt(item.fileName);
+                const fileBadge = item.fileName
+                    ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-zinc-900/90 border border-hamster-border text-zinc-300 px-2.5 py-1 rounded-lg max-w-full truncate">
+                        <i data-lucide="${iconName}" class="w-3.5 h-3.5 text-hamster-red shrink-0"></i>
+                        <span class="truncate">${escapeHTML(item.fileName)}</span>
+                       </span>`
+                    : `<span class="inline-flex items-center gap-1.5 text-[11px] font-medium bg-zinc-900/50 border border-zinc-800 text-zinc-500 px-2.5 py-1 rounded-lg">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
+                        Catatan teks
+                       </span>`;
+
+                const deadlineHtml = item.deadline
+                    ? `<span class="text-[11px] font-semibold text-hamster-red bg-red-950/50 border border-hamster-red/40 px-2 py-0.5 rounded-full">Tenggat: ${formatDateIndo(item.deadline)}</span>`
+                    : '';
+
+                const downloadBtnHtml = item.fileName
+                    ? `<button onclick="downloadItemFile('${item.id}')" title="Unduh File" class="shrink-0 p-2 rounded-xl text-zinc-300 hover:text-white bg-zinc-800/90 hover:bg-red-900/60 border border-hamster-border transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                       </button>`
+                    : '';
+
+                card.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
+                            <span class="flex items-center gap-1">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-hamster-red"></i>
+                                ${formatDateIndo(item.date)}
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-md bg-zinc-900 border border-hamster-border text-zinc-300">${extLabel}</span>
+                                ${deadlineHtml}
+                            </div>
+                        </div>
+                        <h4 class="text-base font-bold text-white leading-snug line-clamp-2">${escapeHTML(item.title)}</h4>
+                        <p class="text-xs text-zinc-400 line-clamp-3 leading-relaxed">${escapeHTML(item.description)}</p>
+                    </div>
+                    <div class="pt-3 border-t border-hamster-border flex items-center justify-between gap-2">
+                        <div class="min-w-0 flex-1">${fileBadge}</div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            ${downloadBtnHtml}
+                            <button onclick="openDetailModal('${item.id}')" class="shrink-0 text-xs font-semibold text-white bg-zinc-800 hover:bg-hamster-red px-3.5 py-2 rounded-xl transition-colors flex items-center gap-1.5">
+                                Lihat
+                                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        // Render Kalender Interaktif Bulanan
+        function renderCalendar() {
+            const monthYearEl = document.getElementById('calendarMonthYear');
+            const grid = document.getElementById('calendarGrid');
+
+            const year = calendarDate.getFullYear();
+            const month = calendarDate.getMonth();
+
+            monthYearEl.textContent = calendarDate.toLocaleDateString('id-ID', {
+                month: 'long',
+                year: 'numeric'
+            });
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            grid.innerHTML = '';
+
+            // Slot kosong sebelum tanggal 1
+            for (let i = 0; i < firstDay; i++) {
+                grid.appendChild(document.createElement('div'));
+            }
+
+            // Tanggal 1 s/d akhir bulan
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const deadlineItems = items.filter(i => i.deadline === dateStr);
+                const uploadItems = items.filter(i => i.date === dateStr && i.deadline !== dateStr);
+                const dateAgendas = agendas.filter(a => a.date === dateStr);
+                const hasDeadline = deadlineItems.length > 0;
+                const hasAny = hasDeadline || uploadItems.length > 0 || dateAgendas.length > 0;
+                const isSelected = selectedDateFilter === dateStr;
+                const isToday = dateStr === todayStr;
+
+                const previewTitle = deadlineItems[0]?.title || dateAgendas[0]?.title || uploadItems[0]?.title || '';
+
+                const btn = document.createElement('button');
+                btn.onclick = () => openAgendaModal(dateStr);
+                btn.className = `relative min-h-[54px] sm:min-h-[64px] p-1.5 rounded-xl text-xs font-medium flex flex-col items-center justify-start gap-1 transition-all ${
+                    isSelected
+                        ? 'bg-hamster-red text-white font-bold shadow-md red-glow'
+                        : isToday
+                        ? 'border border-hamster-red text-white bg-zinc-900/80 hover:bg-zinc-800'
+                        : hasDeadline
+                        ? 'bg-red-950/35 border border-hamster-red/50 text-white hover:bg-red-950/60'
+                        : hasAny
+                        ? 'bg-zinc-800/80 text-white hover:bg-hamster-red/30'
+                        : 'text-zinc-400 hover:bg-zinc-800/50 hover:text-white'
+                }`;
+
+                btn.innerHTML = `
+                    <span class="leading-none">${day}</span>
+                    ${previewTitle ? `<span class="hidden sm:block text-[9px] leading-tight px-1 py-0.5 rounded w-full truncate ${hasDeadline && !isSelected ? 'bg-hamster-red/80 text-white' : 'bg-zinc-900/80 text-zinc-200'}">${escapeHTML(previewTitle)}</span>` : ''}
+                    ${hasAny && !isSelected ? `<span class="w-1.5 h-1.5 rounded-full ${hasDeadline ? 'bg-hamster-red' : 'bg-zinc-400'} sm:hidden mt-auto"></span>` : ''}
+                `;
+                grid.appendChild(btn);
+            }
+        }
+
+        function openAgendaModal(dateStr) {
+            activeAgendaDate = dateStr;
+            document.getElementById('agendaModalDateTitle').textContent = formatDateIndo(dateStr);
+            renderAgendaList(dateStr);
+            const modal = document.getElementById('agendaModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeAgendaModal() {
+            const modal = document.getElementById('agendaModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('agendaTitleInput').value = '';
+        }
+
+        function renderAgendaList(dateStr) {
+            const container = document.getElementById('agendaListContainer');
+            container.innerHTML = '';
+
+            const relatedItems = items.filter(i => i.date === dateStr || i.deadline === dateStr);
+            const relatedAgendas = agendas.filter(a => a.date === dateStr);
+
+            if (relatedItems.length === 0 && relatedAgendas.length === 0) {
+                container.innerHTML = '<p class="text-xs text-zinc-500 italic">Belum ada tugas, deadline, atau agenda pada tanggal ini.</p>';
+                return;
+            }
+
+            relatedItems.forEach(item => {
+                const isDeadline = item.deadline === dateStr;
+                const el = document.createElement('div');
+                el.className = 'p-3 rounded-xl bg-hamster-bg border border-hamster-border flex items-center justify-between gap-2';
+                el.innerHTML = `
+                    <div>
+                        <span class="text-[10px] font-bold uppercase ${isDeadline ? 'text-hamster-red' : 'text-zinc-400'}">${isDeadline ? 'Deadline Tugas' : 'Diunggah'}</span>
+                        <p class="text-xs font-semibold text-white">${escapeHTML(item.title)}</p>
+                    </div>
+                    <button onclick="closeAgendaModal(); openDetailModal('${item.id}')" class="text-[11px] font-semibold text-hamster-red hover:underline shrink-0">Lihat</button>
+                `;
+                container.appendChild(el);
+            });
+
+            relatedAgendas.forEach(ag => {
+                const el = document.createElement('div');
+                el.className = 'p-3 rounded-xl bg-red-950/20 border border-hamster-red/30 flex items-center justify-between gap-2';
+                el.innerHTML = `
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-red-400">Agenda</span>
+                        <p class="text-xs font-semibold text-white">${escapeHTML(ag.title)}</p>
+                    </div>
+                    <button onclick="deleteAgenda('${ag.id}')" class="text-zinc-500 hover:text-red-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                `;
+                container.appendChild(el);
+            });
+            lucide.createIcons();
+        }
+
+        function handleAddAgenda(e) {
+            e.preventDefault();
+            const title = document.getElementById('agendaTitleInput').value.trim();
+            if (!title || !activeAgendaDate) return;
+            agendas.push({ id: 'ag-' + Date.now(), date: activeAgendaDate, title });
+            saveAgendas();
+            document.getElementById('agendaTitleInput').value = '';
+            renderAgendaList(activeAgendaDate);
+            renderCalendar();
+            showToast('Agenda berhasil ditambahkan!');
+        }
+
+        function deleteAgenda(id) {
+            agendas = agendas.filter(a => a.id !== id);
+            saveAgendas();
+            renderAgendaList(activeAgendaDate);
+            renderCalendar();
+            showToast('Agenda dihapus.');
+        }
+
+        function changeMonth(delta) {
+            calendarDate.setMonth(calendarDate.getMonth() + delta);
+            renderCalendar();
+        }
+
+        function goToToday() {
+            calendarDate = new Date();
+            selectedDateFilter = null;
+            renderCalendar();
+            renderItems();
+        }
+
+        function toggleDateFilter(dateStr) {
+            if (selectedDateFilter === dateStr) {
+                selectedDateFilter = null;
+            } else {
+                selectedDateFilter = dateStr;
+            }
+            renderCalendar();
+            renderItems();
+        }
+
+        function clearSearch() {
+            currentSearchQuery = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('searchInputMobile').value = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderItems();
+        }
+
+        function resetFilter() {
+            selectedDateFilter = null;
+            clearSearch();
+            switchView('dashboard');
+            renderCalendar();
+            renderItems();
+        }
+
+        // ==================== MODAL UPLOAD & EDIT ====================
+        function openUploadModal(editId = null) {
+            editingItemId = editId;
+            const titleEl = document.getElementById('uploadModalTitle');
+            if (editId) {
+                const item = items.find(i => i.id === editId);
+                if (!item) return;
+                titleEl.innerHTML = '<i data-lucide="pencil" class="w-5 h-5 text-hamster-red"></i> Edit Tugas atau Materi';
+                document.getElementById('itemTitle').value = item.title;
+                document.getElementById('itemDesc').value = item.description;
+                document.getElementById('itemDate').value = item.date;
+                document.getElementById('itemDeadline').value = item.deadline || '';
+                document.getElementById('fileLabelText').textContent = item.fileName ? `File saat ini: ${item.fileName} (Klik untuk ganti)` : 'Klik untuk menambahkan file baru';
+                document.getElementById('fileSizeText').textContent = 'Kosongkan jika tidak ingin mengganti file';
+            } else {
+                titleEl.innerHTML = '<i data-lucide="upload-cloud" class="w-5 h-5 text-hamster-red"></i> Tambah Tugas atau Materi';
+            }
+            const modal = document.getElementById('uploadModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeUploadModal() {
+            editingItemId = null;
+            const modal = document.getElementById('uploadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('uploadForm').reset();
+            document.getElementById('itemDate').value = todayStr;
+            document.getElementById('itemDeadline').value = '';
+            document.getElementById('fileLabelText').textContent = 'Klik untuk memilih file (PDF, Word, PPT, Excel, Gambar, Video, Audio, ZIP, TXT, dll.)';
+            document.getElementById('fileSizeText').textContent = 'Disimpan aman dengan IndexedDB di browser Anda';
+            document.getElementById('uploadLoading').classList.add('hidden');
+            document.getElementById('uploadLoading').classList.remove('flex');
+        }
+
+        function updateFileLabel(input) {
+            const label = document.getElementById('fileLabelText');
+            const sizeText = document.getElementById('fileSizeText');
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                label.textContent = file.name;
+                sizeText.textContent = `Ukuran: ${formatFileSize(file.size)}`;
+            }
+        }
+
+        function handleUploadSubmit(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('itemTitle').value.trim();
+            const description = document.getElementById('itemDesc').value.trim();
+            const date = document.getElementById('itemDate').value;
+            const deadline = document.getElementById('itemDeadline').value;
+            const fileInput = document.getElementById('itemFile');
+            const file = fileInput.files[0];
+            const loadingEl = document.getElementById('uploadLoading');
+
+            loadingEl.classList.remove('hidden');
+            loadingEl.classList.add('flex');
+
+            const newItem = {
+                id: 'item-' + Date.now(),
+                title,
+                description,
+                date,
+                deadline: deadline || '',
+                fileName: file ? file.name : null,
+                fileType: file ? file.type : null,
+                fileSize: file ? file.size : 0,
+                fileData: null,
+                inIndexedDB: false
+            };
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = async function(e) {
+                    const dataUrl = e.target.result;
+                    const savedInDB = await saveFileToDB(newItem.id, dataUrl);
+                    if (savedInDB) {
+                        newItem.inIndexedDB = true;
+                        newItem.fileData = dataUrl; // Keep in memory for instant view
+                    } else {
+                        newItem.fileData = dataUrl;
+                    }
+                    finalizeAddItem(newItem);
+                };
+                reader.onerror = function() {
+                    loadingEl.classList.add('hidden');
+                    showToast('Gagal membaca file!', true);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                finalizeAddItem(newItem);
+            }
+        }
+
+        function finalizeAddItem(newItem) {
+            if (editingItemId) {
+                const idx = items.findIndex(i => i.id === editingItemId);
+                if (idx !== -1) {
+                    const old = items[idx];
+                    items[idx] = {
+                        ...old,
+                        title: newItem.title,
+                        description: newItem.description,
+                        date: newItem.date,
+                        deadline: newItem.deadline,
+                        fileName: newItem.fileName || old.fileName,
+                        fileType: newItem.fileType || old.fileType,
+                        fileSize: newItem.fileName ? newItem.fileSize : old.fileSize,
+                        fileData: newItem.fileData || old.fileData,
+                        inIndexedDB: newItem.fileName ? newItem.inIndexedDB : old.inIndexedDB
+                    };
+                }
+                showToast('Perubahan berhasil disimpan!');
+            } else {
+                items.unshift(newItem);
+                showToast('Tugas/materi berhasil ditambahkan ke Hamsteria!');
+            }
+            saveToStorage();
+            closeUploadModal();
+            switchView('dashboard');
+            renderCalendar();
+            renderItems();
+        }
+
+        // ==================== MODAL DETAIL & PREVIEW ====================
+        async function openDetailModal(id) {
+            const item = items.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('detailDate').textContent = 'Diunggah: ' + formatDateIndo(item.date);
+            const deadlineBadge = document.getElementById('detailDeadlineBadge');
+            if (item.deadline) {
+                deadlineBadge.textContent = 'Deadline: ' + formatDateIndo(item.deadline);
+                deadlineBadge.classList.remove('hidden');
+            } else {
+                deadlineBadge.classList.add('hidden');
+            }
+            document.getElementById('detailTitle').textContent = item.title;
+            document.getElementById('detailDesc').textContent = item.description;
+
+            const fileSection = document.getElementById('detailFileSection');
+            const previewContainer = document.getElementById('detailPreviewContainer');
+            const fileMeta = document.getElementById('detailFileMeta');
+            const openBtn = document.getElementById('detailOpenBtn');
+            const downloadBtn = document.getElementById('detailDownloadBtn');
+            const deleteBtn = document.getElementById('deleteItemBtn');
+            const editBtn = document.getElementById('editItemBtn');
+
+            editBtn.onclick = () => { closeDetailModal(); openUploadModal(item.id); };
+            deleteBtn.onclick = () => promptDeleteItem(item.id);
+
+            previewContainer.innerHTML = '';
+
+            let fileDataToUse = item.fileData;
+            if (!fileDataToUse && item.inIndexedDB) {
+                fileDataToUse = await getFileFromDB(item.id);
+                item.fileData = fileDataToUse;
+            }
+
+            if (item.fileName && fileDataToUse) {
+                fileSection.classList.remove('hidden');
+                fileMeta.textContent = `${item.fileName} (${formatFileSize(item.fileSize)})`;
+
+                openBtn.classList.remove('hidden');
+                openBtn.href = fileDataToUse;
+                downloadBtn.classList.remove('hidden');
+                downloadBtn.href = fileDataToUse;
+                downloadBtn.download = item.fileName;
+
+                // Pratinjau Otomatis Berdasarkan Tipe File
+                if (item.fileType?.startsWith('image/') || item.fileName.match(/\.(svg|png|jpg|jpeg|gif|webp)$/i)) {
+                    previewContainer.innerHTML = `<img src="${fileDataToUse}" alt="${escapeHTML(item.fileName)}" class="max-h-96 w-auto object-contain">`;
+                } else if (item.fileType?.startsWith('video/')) {
+                    previewContainer.innerHTML = `<video src="${fileDataToUse}" controls class="w-full max-h-96 bg-black"></video>`;
+                } else if (item.fileType?.startsWith('audio/') || item.fileName.match(/\.(mp3|wav|ogg)$/i)) {
+                    previewContainer.innerHTML = `<div class="p-6 w-full flex flex-col items-center gap-3"><i data-lucide="music" class="w-10 h-10 text-hamster-red"></i><audio src="${fileDataToUse}" controls class="w-full max-w-md"></audio></div>`;
+                } else if (item.fileType === 'application/pdf' || item.fileName.endsWith('.pdf')) {
+                    previewContainer.innerHTML = `<iframe src="${fileDataToUse}" class="w-full h-96 border-0 bg-white"></iframe>`;
+                } else if (item.fileType?.startsWith('text/') || item.fileName.match(/\.(txt|md|json|csv)$/i)) {
+                    const textBox = document.createElement('pre');
+                    textBox.className = 'w-full p-4 text-xs text-zinc-300 font-mono overflow-x-auto max-h-80 whitespace-pre-wrap';
+                    try {
+                        const base64Part = fileDataToUse.split(',')[1];
+                        textBox.textContent = fileDataToUse.includes(';base64,') ? atob(base64Part) : decodeURIComponent(base64Part);
+                    } catch (e) {
+                        textBox.textContent = 'Pratinjau teks tidak tersedia. Silakan unduh file untuk melihat isinya.';
+                    }
+                    previewContainer.appendChild(textBox);
+                } else {
+                    previewContainer.innerHTML = `
+                        <div class="p-8 text-center flex flex-col items-center">
+                            <i data-lucide="file-check" class="w-10 h-10 text-hamster-red mb-2"></i>
+                            <p class="text-sm font-semibold text-white">${escapeHTML(item.fileName)}</p>
+                            <p class="text-xs text-zinc-400 mt-1">Format file ini siap diunduh oleh siapa saja menggunakan tombol di bawah.</p>
+                        </div>
+                    `;
+                }
+            } else {
+                fileSection.classList.add('hidden');
+                openBtn.classList.add('hidden');
+                downloadBtn.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('detailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function promptDeleteItem(id) {
+            const modal = document.getElementById('confirmDeleteModal');
+            document.getElementById('confirmDeleteActionBtn').onclick = () => {
+                deleteItem(id);
+                closeConfirmDelete();
+            };
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeConfirmDelete() {
+            const modal = document.getElementById('confirmDeleteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function deleteItem(id) {
+            deleteFileFromDB(id);
+            items = items.filter(i => i.id !== id);
+            saveToStorage();
+            closeDetailModal();
+            renderCalendar();
+            renderItems();
+            showToast('Item berhasil dihapus.');
+        }
+
+        // Helper Keamanan HTML (Anti-XSS)
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        // Helper Toast Notifikasi
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.textContent = message;
+            toast.classList.toggle('border-red-600', isError);
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Jalankan saat halaman selesai dimuat
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
